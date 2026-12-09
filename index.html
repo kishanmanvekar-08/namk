@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background-color: #f7c6cb;
+    overflow-x: hidden;
+}
+
+/* FLOATING HEARTS BACKGROUND */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: #fff5f7;
+    opacity: 0.8;
+    animation: floatHearts 6s linear infinite;
+}
+
+@keyframes floatHearts {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN FRAME */
+
+.frame {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 680px);
+    min-height: min(900px, calc(100vh - 36px));
+    border: 5px solid #8e1832;
+    border-radius: 45px;
+    background: repeating-linear-gradient(
+        90deg,
+        #fff0f4,
+        #fff0f4 20px,
+        #fce4eb 20px,
+        #fce4eb 40px
+    );
+    padding: 35px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.content {
+    width: 100%;
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    color: #8e1832;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #8e1832;
+    font-size: 19px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    background: #d63368;
+    color: white;
+    padding: 13px 28px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a91e4b;
+    transform: scale(1.05);
+}
+
+input {
+    padding: 12px;
+    border: 2px solid #d63368;
+    border-radius: 20px;
+    font-size: 17px;
+    text-align: center;
+    margin: 10px;
+}
+
+.hero-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 380px;
+    object-fit: contain;
+    margin: 24px auto 22px;
+    background: transparent;
+    border: 4px solid #f3b2c2;
+    border-radius: 20px;
+    padding: 0;
+}
+
+/* MAIN SURPRISE PAGE */
+
+.dudu-image {
+    display: block;
+    width: 300px;
+    max-width: 90%;
+    height: 230px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.main-heading {
+    margin-bottom: 35px;
+}
+
+.heart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* BIG BEAUTIFUL HEARTS */
+
+.heart-button {
+    font-size: 65px;
+    background: transparent;
+    color: #d63368;
+    padding: 8px;
+    margin: 8px;
+    border: none;
+    cursor: pointer;
+    animation: heartbeat 1.2s infinite;
+    filter: drop-shadow(0 4px 8px rgba(214, 51, 104, 0.35));
+    transition: 0.3s;
+}
+
+.heart-button:hover {
+    background: transparent;
+    transform: scale(1.25);
+    filter: drop-shadow(0 5px 12px rgba(214, 51, 104, 0.6));
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* MEMORIES GALLERY */
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.memory-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* ODD PHOTOS: WRITING LEFT, PHOTO RIGHT */
+
+.memory-item:nth-child(odd) {
+    flex-direction: row-reverse;
+}
+
+/* EVEN PHOTOS: PHOTO LEFT, WRITING RIGHT */
+
+.memory-item:nth-child(even) {
+    flex-direction: row;
+}
+
+/* PHOTO SETTINGS - KEEP ORIGINAL PROPORTIONS */
+
+.memory-item img {
+    width: 45%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    border: 4px solid #f3b2c2;
+    border-radius: 15px;
+    display: block;
+}
+
+.memory-text {
+    flex: 1;
+    color: #8e1832;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.memory-text h3 {
+    color: #8e1832;
+}
+
+/* BIRTHDAY CAKE */
+
+.cake {
+    position: relative;
+    width: 180px;
+    height: 130px;
+    margin: 50px auto 25px;
+}
+
+.cake-base {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    height: 75px;
+    background: #f28ca8;
+    border-radius: 15px 15px 10px 10px;
+    border-bottom: 10px solid #d63368;
+}
+
+.cake-top {
+    position: absolute;
+    top: 35px;
+    width: 180px;
+    height: 35px;
+    background: #ffe0e8;
+    border-radius: 50%;
+}
+
+.candle {
+    position: absolute;
+    bottom: 100px;
+    left: 85px;
+    width: 12px;
+    height: 40px;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.flame {
+    position: absolute;
+    bottom: 140px;
+    left: 83px;
+    width: 16px;
+    height: 23px;
+    background: orange;
+    border-radius: 50%;
+    box-shadow: 0 0 15px orange;
+}
+
+.letter-image {
+    display: block;
+    width: 80%;
+    max-width: 400px;
+    height: auto;
+    margin: 20px auto;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* LOVE LETTER */
+
+.letter {
+    background: #fff5f7;
+    border: 3px dashed #d63368;
+    border-radius: 20px;
+    padding: 25px;
+    color: #8e1832;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .frame {
+        border-radius: 30px;
+        padding: 25px 14px;
+    }
+
+    .hero-image {
+        max-width: 95%;
+        max-height: 300px;
+    }
+
+    button {
+        padding: 12px 20px;
+    }
+
+    .dudu-image {
+        width: 260px;
+        height: 200px;
+    }
+
+    .heart-container {
+        gap: 12px;
+    }
+
+    .heart-button {
+        font-size: 52px;
+    }
+
+    /* STACK ALL PHOTOS AND WRITING ON SMALL SCREENS */
+
+    .memory-item,
+    .memory-item:nth-child(odd),
+    .memory-item:nth-child(even) {
+        flex-direction: column;
+    }
+
+    .memory-item img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+    }
+
+    .memory-text {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<div class="frame">
+
+    <!-- PASSWORD SCREEN -->
+
+    <section class="content" id="passwordScreen">
+
+        <h1>Heyyy babyyy! ❤️</h1>
+        <p>I have a little surprise for you makadaa💗💗💗 !</p>
+
+        <img src="./welcome.jpg"
+             class="hero-image"
+             alt="Welcome">
+
+        <p>Enter the secret password  baalll💗</p>
+
+        <input type="password"
+               id="passwordInput"
+               placeholder="Enter password">
+
+        <br>
+
+        <button onclick="checkPassword()">Unlock ❤️</button>
+
+    </section>
+
+
+    <!-- FIRST QUESTION SCREEN -->
+
+    <section class="content hidden" id="questionScreen">
+
+        <h1>I have made something for you ❤️</h1>
+
+        <img src="./first.jpg"
+             class="hero-image"
+             alt="Surprise">
+
+        <p>Do you wanna see it? 🥺</p>
+
+        <button onclick="sayYes()">YES ❤️</button>
+        <button onclick="sayNo()">NO 🙈</button>
+
+    </section>
+
+
+    <!-- NO SCREEN -->
+
+    <section class="content hidden" id="noScreen">
+
+        <h1>Are you sure? 🥺</h1>
+
+        <img src="./second.jpg"
+             class="hero-image"
+             alt="Please say yes">
+
+        <p>"Hehe... are you really sure? 🥺 Please say YES! 💗" 💗</p>
+
+        <button onclick="sayNoAgain()">NO 😝</button>
+        <button onclick="sayYes()">YES ❤️</button>
+
+    </section>
+
+
+    <!-- YES SCREEN -->
+
+    <section class="content hidden" id="yesScreen">
+
+        <h1>Yayyy! I knew you'd say YES! ❤️</h1>
+
+        <p>You just made me the happiest person! 🥰</p>
+
+        <button onclick="showExcitedScreen()">Continue 💗</button>
+
+    </section>
+
+
+    <!-- EXCITEMENT SCREEN -->
+
+    <section class="content hidden" id="excitedScreen">
+
+        <h1>Are you really excited? 😍</h1>
+
+        <img src="./third.jpg"
+             class="hero-image"
+             alt="Excited">
+
+        <p>I hope you're ready for this! ❤️</p>
+
+        <button onclick="nextSurprise()">YESSS! 💗</button>
+        <button onclick="nextSurprise()">OF COURSE! 🥰</button>
+
+    </section>
+
+
+    <!-- MAIN SURPRISE PAGE -->
+
+    <section class="content hidden" id="mainScreen">
+
+        <img src="./dudu bubu love.jpg"
+             class="dudu-image"
+             alt="Dudu and Bubu Love">
+
+        <h1 class="main-heading">
+            Choose Your Surprise! 💗
+        </h1>
+
+        <div class="heart-container">
+
+            <button class="heart-button"
+                    onclick="openMemories()"
+                    aria-label="First surprise">
+                💗
+            </button>
+
+            <button class="heart-button"
+                    onclick="openCake()"
+                    aria-label="Second surprise">
+                💗
+            </button>
+
+            <button class="heart-button"
+                    onclick="openLetter()"
+                    aria-label="Third surprise">
+                💗
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMORIES SCREEN -->
+
+    <section class="content hidden" id="memoriesScreen">
+
+        <h1>Our Memories ❤️</h1>
+
+        <p>Every moment with you is special! 🥰</p>
+
+        <div class="gallery">
+
+            <!-- PHOTO 1 -->
+            <div class="memory-item">
+                <img src="./photo1.jpg" alt="Memory 1">
+                <div class="memory-text">
+                    <h3>Our First Memory ❤️</h3>
+                    <p>Our first meet at savgav was the best day i ever had! the day i cant forget makadaaa😭😭😭🤌🧿</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 2 -->
+            <div class="memory-item">
+                <img src="./photo2.jpg" alt="Memory 2">
+                <div class="memory-text">
+                    <h3>Another Beautiful Moment 💗</h3>
+                    <p>second day amii savgav gelle yaad asa baal? 😍</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 3 -->
+            <div class="memory-item">
+                <img src="./photo3.jpg" alt="Memory 3">
+                <div class="memory-text">
+                    <h3>cafe movement🌚😁🥰</h3>
+                    <p>ashee maka ajun yaad asaa kashee amii hathh ghan bastalee and alll literally😂😂 khare te timee ashee golden time ashilee paleee</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 4 -->
+            <div class="memory-item">
+                <img src="./photo4.jpg" alt="Memory 4">
+                <div class="memory-text">
+                    <h3>our 1st temple visit 💕</h3>
+                    <p>1st time ami hindalga ganpati temple gele yaad asaa ashee mad mankee photo kadtee bashileee te table var ani patya paap ashee ektoo bastalooo😂😂</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 5 -->
+            <div class="memory-item">
+                <img src="./photo5.jpg" alt="Memory 5">
+                <div class="memory-text">
+                    <h3>That Special Day ❤️</h3>
+                    <p> The 1st time havee tuka saree palel leee😭😭 literaly brooooo asheee apasaraaa distaleee  dukar khancheee😁❤️🫶🤌</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 6 -->
+            <div class="memory-item">
+                <img src="./photo6.jpg" alt="Memory 6">
+                <div class="memory-text">
+                    <h3>Forever In My Heart 💗</h3>
+                    <p>Bhaiii sab hee divas hats off to u ashilee literally kashee yele tuu just for mee 😭😭😭😭😭🤌🧿 kharech thank you so much makadaaaaaaaaa</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 7 -->
+            <div class="memory-item">
+                <img src="./photo7.jpg" alt="Memory 7">
+                <div class="memory-text">
+                    <h3>One More Beautiful  cafeMemory 🥹</h3>
+                    <p> kasheee ashilee palee amiii te timeee😂😂  anii ashee bastalee paleee amiiiii maka ajuni hasuu yetaa u kn😂😂.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 8 -->
+            <div class="memory-item">
+                <img src="./photo8.jpg" alt="Memory 8">
+                <div class="memory-text">
+                    <h3>After a longggggggggg gap❤️</h3>
+                    <p>After a long gap, we finally met again bhaiii sab vo din 😭😭😭😭😭😭 maka ajuni yaad asaaa fulll asheee katee yele when we had huged🫂🫂🤗</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 9 -->
+            <div class="memory-item">
+                <img src="./photo9.jpg" alt="Memory 9">
+                <div class="memory-text">
+                    <h3>Unforgettable Moments 💝</h3>
+                    <p>1st time ghark yele baal magele tennaa😭😭🤌🧿 ani tanvi bhair hall lak ashileee😂😂 tu temple vachun yelleee</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 10 -->
+            <div class="memory-item">
+                <img src="./photo10.jpg" alt="Memory 10">
+                <div class="memory-text">
+                    <h3>Makad ka birthday💗</h3>
+                    <p>Makadale bd kele 1st time amii dogii jan🤌🧿</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 1 -->
+            <div class="memory-item">
+                <img src="./photo11.jpg" alt="Memory 1">
+                <div class="memory-text">
+                    <h3>attta megele bd ❤️</h3>
+                    <p>science park photo shot, ani ashee 3 hotel firili amii ani last mokart tah vachun khalee amiii😂😂</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 2 -->
+            <div class="memory-item">
+                <img src="./photo12.jpg" alt="Memory 2">
+                <div class="memory-text">
+                    <h3>Photooo shot💗</h3>
+                    <p>Shrinivas salee phone ghen gelel paleeee yaaad asa baaal 😂😂.</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 3 -->
+            <div class="memory-item">
+                <img src="./photo13.jpg" alt="Memory 3">
+                <div class="memory-text">
+                    <h3>Amgele 1st asheee event 🥰</h3>
+                    <p>Amgele 1st asheee event kle gele paleee masttt 🥰</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 4 -->
+            <div class="memory-item">
+                <img src="./photo14.jpg" alt="Memory 4">
+                <div class="memory-text">
+                    <h3>Makad kashee pyar karu laglaa pale💕</h3>
+                    <p>Kashee prem karu lag laa palee dukar kutlaaaa mukar bhii ashee kartal tuu i knnn😭😭</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 5 -->
+            <div class="memory-item">
+                <img src="./photo15.jpg" alt="Memory 5">
+                <div class="memory-text"
+                    <h3>1st ramp walk❤️</h3>
+                    <p>1st ramp walk ashee vadileee paleee steps chukalee mann 😂😂</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 6 -->
+            <div class="memory-item">
+                <img src="./photo16.jpg" alt="Memory 6">
+                <div class="memory-text">
+                    <h3>Forever In My Heart 💗</h3>
+                    <p>Sunflower vaital man khaii khaiii vachun yelee amiii😂😂</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 7 -->
+            <div class="memory-item">
+                <img src="./photo17.jpg" alt="Memory 7">
+                <div class="memory-text">
+                    <h3>One More Beautiful Memory  of my life🥹</h3>
+                    <p> Ek kach yaad yeta makaaa he palele kii sasurjii ulelo maj barrr 😭😭</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 8 -->
+            <div class="memory-item">
+                <img src="./photo18.jpg" alt="Memory 8">
+                <div class="memory-text">
+                    <h3>My Happy Place ❤️</h3>
+                    <p>Ishwar ki bhaktiiiiii  khareee sai baba temple kadee photo kadileee😂😂</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 9 -->
+            <div class="memory-item">
+                <img src="./photo19.jpg" alt="Memory 9">
+                <div class="memory-text">
+                    <h3>Unforgettable Moments 💝</h3>
+                    <p>asheee 2nd price mili lee eat 5star do ntg 😂😂😂😂</p>
+                </div>
+            </div>
+
+            <!-- PHOTO 10 -->
+            <div class="memory-item">
+                <img src="./photo20.jpg" alt="Memory 10">
+                <div class="memory-text">
+                    <h3>And Many More To Come in dandiyaaaa! 💗</h3>
+                    <p>mast majja yellee anii thaii bhi papa mummy ulele le sodu yel tanaa 😭😭</p>
+                </div>
+            </div>
+
+<!-- PHOTO 10 -->
+            <div class="memory-item">
+                <img src="./photo21.jpg" alt="Memory 10">
+                <div class="memory-text">
+                    <h3>GOA movement 💗</h3>
+                    <p> bhaiii sab ek bhii photo na maj kadee saglee tuj kadee asaaaa kharee kidee uru majja khub yeelel paleee🌚😁</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button onclick="backToMain()">Go Back ❤️</button>
+
+    </section>
+
+                
+
+    <!-- CAKE SCREEN -->
+
+    <section class="content hidden" id="cakeScreen">
+
+        <h1>A Little Birthday Cake! 🎂</h1>
+
+        <p>Make a wish, my love! ❤️</p>
+
+        <div class="cake">
+
+            <div class="flame" id="flame"></div>
+            <div class="candle"></div>
+            <div class="cake-top"></div>
+            <div class="cake-base"></div>
+
+        </div>
+
+        <button onclick="blowCandles()">Blow the Candles! 🎂</button>
+
+        <button onclick="backToMain()">Go Back ❤️</button>
+
+        <p id="cakeMessage"></p>
+
+    </section>
+
+
+    <!-- LETTER SCREEN -->
+
+    <section class="content hidden" id="letterScreen">
+
+        <h1>A Letter For You makadaa 💌</h1>
+
+        <div class="letter">
+
+            Happy Birthday, my love to my makad my world my every thing❤️<br><br>
+
+            You make your days brighter and your life more beautiful.
+            Every little moment with you means so much to me.
+            I am so lucky to have you in my life .  Ashet mast enjoy kar life kaii tension ghenaka mast aram ur. ani every day j1 kar dukaraa ani thodee cool jaa kalee baal ani thank u so much for comming in my life anii ashee magele life mast karuk . amgele madi madi fight khub jatee urtaa tari bhi amii ashee sama kan ghen vaitat literaly hats of to me🌚😁 donii jan ami kartat soood . asheet hastee urr every day baaal❤️🧿🥰😘And a special sorry kidaa madlar hav every time tugele mood off karta and all anii tuyee sangilee yaad urtna maka😅etc etc .i am  reallyyyyyyy sorryyyyyyyyyy ballllllll 😅. But really, i am thankful to god for giving me such a beautiful ,understanding, caring future wife,and loving gf 😭🫶❤️🌍.In future i want to marry you only agar tu nazalar kon naa i will be single this is my promise 💯🤌.. any khub kid kid asaa sod khare atta naka now u enjoy ur birthday 🎂 🥳, one's again wish you many many happy returns of the day meri beauty queen 😚❤️🫶😘🌸 <br><br>
+
+            Keep smiling, keep shining and always remember
+            how special you are to me! dukaraaaa meriii rasmalaii 🥰<br><br>
+
+            Ani ek makada kidee mood off tin jalarr sang dukaraaa kaleeeeee
+            
+            Ani thank u so much makada for everything reallyyyyyyyyyyyyyyyyyy thank u so much dukar ani asht maj bar urr dukarraaaaaaaa 😭🤌🧿
+
+            lovee u merii shepuuu  babyyyyyyyyyyyyyyyyyy❤️
+            
+
+<img src="love.jpg" alt="Special Memory" class="letter-image">
+
+        </div>
+        
+        <button onclick="backToMain()">Go Back ❤️</button>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* GENERATE 50 FLOATING HEARTS */
+
+const floatingContainer =
+    document.getElementById("floatingHearts");
+
+for (let i = 0; i < 50; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.innerHTML = i % 2 === 0 ? "♥" : "♡";
+
+    heart.style.left = (i * 37 % 100) + "%";
+
+    heart.style.animationDelay = (i * 0.47 % 6) + "s";
+
+    heart.style.fontSize = (14 + (i % 4) * 5) + "px";
+
+    floatingContainer.appendChild(heart);
+
+}
+
+
+/* SCREEN CONTROL */
+
+function showOnly(screenId) {
+
+    const screens = [
+        "passwordScreen",
+        "questionScreen",
+        "noScreen",
+        "yesScreen",
+        "excitedScreen",
+        "mainScreen",
+        "memoriesScreen",
+        "cakeScreen",
+        "letterScreen"
+    ];
+
+    screens.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(screenId).classList.remove("hidden");
+}
+
+
+function checkPassword() {
+
+    const password =
+        document.getElementById("passwordInput").value;
+
+    if (password === "naman0817") {
+
+        showOnly("questionScreen");
+
+    } else {
+
+        alert("Oops! Wrong password. Try again ❤️");
+
+    }
+
+}
+
+
+function sayNo() {
+
+    showOnly("noScreen");
+
+}
+
+
+function sayNoAgain() {
+
+    alert("Hehe! You can't escape this surprise! 😝");
+
+}
+
+
+function sayYes() {
+
+    showOnly("yesScreen");
+
+}
+
+
+function showExcitedScreen() {
+
+    showOnly("excitedScreen");
+
+}
+
+
+function nextSurprise() {
+
+    showOnly("mainScreen");
+
+}
+
+
+function openMainPage() {
+
+    showOnly("mainScreen");
+
+}
+
+
+function openMemories() {
+
+    showOnly("memoriesScreen");
+
+}
+
+
+function openCake() {
+
+    showOnly("cakeScreen");
+
+}
+
+
+function blowCandles() {
+
+    document.getElementById("flame").style.display = "none";
+
+    document.getElementById("cakeMessage").innerHTML =
+        "Your wish is on its way! ❤️✨";
+
+}
+
+
+function openLetter() {
+
+    showOnly("letterScreen");
+
+}
+
+
+function backToMain() {
+
+    showOnly("mainScreen");
+
+}
+
+</script>
+
+</body>
+</html>
